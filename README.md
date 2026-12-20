@@ -66,7 +66,6 @@ JobTrack/
 │   │   └── Job.js
 │   ├── routes/
 │   │   └── jobRoutes.js
-│   ├── .env
 │   ├── package.json
 │   └── server.js
 │
@@ -87,7 +86,7 @@ JobTrack/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/khairnarbhumika34-ship-it/JobTrack
 cd JobTrack
 ```
 
