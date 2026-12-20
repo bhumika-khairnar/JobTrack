@@ -83,10 +83,16 @@ JobTrack/
 
 ## Installation and Setup
 
+### Prerequisites
+
+- Node.js and npm
+- MongoDB Atlas account or local MongoDB
+- Git
+
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/khairnarbhumika34-ship-it/JobTrack
+git clone https://github.com/khairnarbhumika34-ship-it/JobTrack.git
 cd JobTrack
 ```
 
@@ -99,7 +105,7 @@ npm install
 
 ### 3. Install backend dependencies
 
-Open another terminal:
+Open another terminal from the project root:
 
 ```bash
 cd server
@@ -110,16 +116,18 @@ npm install
 
 Create a `.env` file inside the `server` folder.
 
+Add the following:
+
 ```env
 PORT=5000
 MONGO_URI=YOUR_MONGODB_CONNECTION_STRING
 ```
 
-Replace the placeholder with your own MongoDB connection string. Do not upload `.env` to GitHub.
+Replace the placeholder with your MongoDB connection string. Never upload the `.env` file to GitHub.
 
 ### 5. Run the backend
 
-From the server folder:
+From the `server` folder:
 
 ```bash
 npm run dev
@@ -127,7 +135,7 @@ npm run dev
 
 ### 6. Run the frontend
 
-From the client folder:
+From the `client` folder, in another terminal:
 
 ```bash
 npm run dev
@@ -135,9 +143,7 @@ npm run dev
 
 Open the local URL displayed by Vite, usually:
 
-```text
 http://localhost:5173
-```
 
 ## Testing
 
