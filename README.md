@@ -89,7 +89,8 @@ JobTrack/
 │   │   ├── authController.js
 │   │   └── jobController.js
 │   ├── middleware/
-│   │   └── authMiddleware.js
+│   │   ├── authMiddleware.js
+│   │   └── rateLimiter.js
 │   ├── models/
 │   │   ├── User.js
 │   │   └── Job.js
