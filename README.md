@@ -208,18 +208,43 @@ The application was tested through frontend workflows and REST API testing.
 | Dashboard Statistics | Passed |
 | User-wise Data Separation | Passed |
 | Data Persistence after Login | Passed |
-| Login rate limiting | Passed |
+| Authentication Rate Limiting | Passed |
 | Password complexity validation | Passed |
 | Email format validation | Passed |
-| Generic server error handling(Registration and Login)| Passed |
+| Generic Server Error Handling(Registration and Login)| Passed |
 
-## Code0 and AI-Assisted Development
+## CodeZero AI Development Experience
 
-Code0 was used as an AI-assisted development tool during the project.
+CodeZero AI IDE was used as an AI-assisted development tool during the development and security improvement of JobTrack. Its suggestions were reviewed, verified against the source code, and implemented where appropriate.
 
-The following section documents actual Code0 activities, prompts, suggestions, independent verification, and final outcomes.
+### Activity 1: Code Review
 
-Add 3–5 genuine activities performed using Code0. Only include tasks that were actually performed and verified.
+- **Task:** Reviewed the JobTrack backend code to identify potential security and code-quality issues.
+- **Prompt summary:** Asked CodeZero to review the project and identify possible security vulnerabilities and improvement areas.
+- **AI assistance:** CodeZero identified concerns related to authentication security, input validation, error handling, CORS configuration, and request handling.
+- **Independent verification:** Reviewed the suggested findings against the actual backend source code.
+- **Outcome:** Identified areas requiring security improvements.
+
+### Activity 2: Security Findings Verification
+
+- **Task:** Verified the security findings reported by CodeZero.
+- **Prompt summary:** Asked CodeZero to verify the identified issues against the existing source code.
+- **AI assistance:** CodeZero helped classify findings as confirmed, already handled, or requiring further investigation.
+- **Independent verification:** Checked the relevant authentication controllers, routes, middleware, and models.
+- **Outcome:** Confirmed security improvements that needed implementation and identified issues that were already handled.
+
+### Activity 3: Authentication Security Improvements
+
+- **Task:** Improved authentication security in the JobTrack backend.
+- **Prompt summary:** Asked CodeZero for an implementation plan to improve authentication security.
+- **AI assistance:** CodeZero recommended authentication rate limiting, password complexity validation, email format validation, and safer error handling.
+- **Implementation:** Implemented rate limiting on registration and login routes, password complexity validation, email format validation, and generic server error responses.
+- **Independent verification:** Tested registration, login, invalid credentials, password validation, email validation, and rate limiting.
+- **Outcome:** The authentication security improvements were implemented and tested successfully.
+
+### Conclusion
+
+CodeZero helped identify potential issues and provided guidance during security improvements. All suggested changes were reviewed before implementation and tested independently. The final implementation decisions and testing were carried out as part of the project development process.
 
 ## Screenshots
 
