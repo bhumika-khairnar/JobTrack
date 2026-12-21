@@ -1,4 +1,6 @@
-
+import { Routes, Route, Navigate, useNavigate } from "react-router-dom";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 import { useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import {
@@ -8,7 +10,7 @@ import {
   Building2, X, Menu, Pencil, Trash2
 } from "lucide-react";
 import "./App.css";
-
+const API_URL = "http://localhost:5000/api/jobs";
 const initialJobs = [
   { id: 1, company: "Google", role: "Software Engineer Intern", type: "Internship", date: "Dec 18, 2026", status: "Interview", location: "Bangalore" },
   { id: 2, company: "Microsoft", role: "Frontend Developer", type: "Internship", date: "Dec 16, 2026", status: "Applied", location: "Hyderabad" },
@@ -17,7 +19,19 @@ const initialJobs = [
   { id: 5, company: "Frigga Cloud", role: "Software Developer Intern", type: "Internship", date: "Dec 10, 2026", status: "Applied", location: "Remote" },
 ];
 
-function App() {
+function Dashboard({ user, onLogout }) {
+  const hour = new Date().getHours();
+  const greeting =
+    hour >= 5 && hour < 12
+        ? "Good morning"
+        : hour >= 12 && hour < 17
+        ? "Good afternoon"
+        : hour >= 17 && hour < 21
+        ? "Good evening"
+        : "Good night";
+  const [activePage, setActivePage] = useState("Dashboard");
+  const [showNotifications, setShowNotifications] = useState(false);
+  const [showProfile, setShowProfile] = useState(false);
 // Delete job application
 const deleteJob = async (id) => {
   const confirmDelete = window.confirm(
@@ -27,7 +41,11 @@ const deleteJob = async (id) => {
   if (!confirmDelete) return;
 
   try {
-    await axios.delete(`http://localhost:5000/api/jobs/${id}`);
+    await axios.delete(`${API_URL}/${id}`, {
+  headers: {
+    Authorization: `Bearer ${localStorage.getItem("jobtrack_token")}`
+  }
+});
 
     setJobs((previousJobs) =>
       previousJobs.filter((job) => job.id !== id)
@@ -47,13 +65,22 @@ const editJob = async (job) => {
   if (updatedRole === null) return;
 
   try {
-    const response = await axios.put(
-      `http://localhost:5000/api/jobs/${job.id}`,
-      {
-        company: updatedCompany,
-        position: updatedRole,
-      }
-    );
+
+const token = localStorage.getItem("jobtrack_token");
+
+const response = await axios.put(
+  `http://localhost:5000/api/jobs/${job.id}`,
+  {
+    company: updatedCompany,
+    position: updatedRole,
+  },
+  {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+  }
+);
+
 
     const updatedJob = response.data.data;
 
@@ -78,7 +105,13 @@ const editJob = async (job) => {
   useEffect(() => {
   const fetchJobs = async () => {
     try {
-      const response = await axios.get("http://localhost:5000/api/jobs");
+      const token = localStorage.getItem("jobtrack_token");
+
+const response = await axios.get(API_URL, {
+  headers: {
+    Authorization: `Bearer ${token}`
+  }
+});
 
       const formattedJobs = response.data.data.map((job) => ({
         id: job._id,
@@ -133,6 +166,14 @@ async function addJob(e) {
     return;
   }
 
+  const token = localStorage.getItem("jobtrack_token");
+
+  const config = {
+    headers: {
+    Authorization: `Bearer ${token}`
+  }
+  };
+
   try {
     const response = await axios.post(
       "http://localhost:5000/api/jobs",
@@ -142,10 +183,10 @@ async function addJob(e) {
         type: form.type,
         status: form.status,
         location: form.location,
-        notes: ""
-      }
+           notes: ""
+      },
+      config
     );
-
     const job = response.data.data;
 
     const newJob = {
@@ -193,30 +234,85 @@ async function addJob(e) {
           <button className="close-menu" onClick={() => setMenuOpen(false)}><X size={19}/></button>
         </div>
 
-        <div className="nav-label">WORKSPACE</div>
-        <nav>
-          <a className="nav-item active"><LayoutDashboard size={19}/> Dashboard</a>
-          <a className="nav-item"><BriefcaseBusiness size={19}/> My Applications <span className="nav-count">{jobs.length}</span></a>
-          <a className="nav-item"><CalendarDays size={19}/> Interviews</a>
-          <a className="nav-item"><ChartNoAxesCombined size={19}/> Analytics</a>
-        </nav>
+       
+<div className="nav-label">WORKSPACE</div>
+<nav>
+  <a
+    href="#dashboard"
+    className={`nav-item ${activePage === "Dashboard" ? "active" : ""}`}
+    onClick={() => {
+      setActivePage("Dashboard");
+      setFilter("All");
+      setSearch("");
+      setMenuOpen(false);
+    }}
+  >
+    <LayoutDashboard size={19} /> Dashboard
+  </a>
 
-        <div className="nav-label settings-label">PREFERENCES</div>
-        <nav>
-          <a className="nav-item"><Settings size={19}/> Settings</a>
-        </nav>
+  <a
+    href="#applications"
+    className={`nav-item ${activePage === "My Applications" ? "active" : ""}`}
+    onClick={() => {
+      setActivePage("My Applications");
+      setFilter("All");
+      setSearch("");
+      setMenuOpen(false);
+    }}
+  >
+    <BriefcaseBusiness size={19} />
+    My Applications
+    <span className="nav-count">{jobs.length}</span>
+  </a>
 
+  <a
+    href="#interviews"
+    className={`nav-item ${activePage === "Interviews" ? "active" : ""}`}
+    onClick={() => {
+      setActivePage("Interviews");
+      setFilter("Interview");
+      setSearch("");
+      setMenuOpen(false);
+    }}
+  >
+    <CalendarDays size={19} /> Interviews
+  </a>
+
+  <a
+    href="#analytics"
+    className={`nav-item ${activePage === "Analytics" ? "active" : ""}`}
+    onClick={() => {
+      setActivePage("Analytics");
+      setMenuOpen(false);
+      document.querySelector(".stats-grid")?.scrollIntoView({
+        behavior: "smooth"
+      });
+    }}
+  >
+    <ChartNoAxesCombined size={19} /> Analytics
+  </a>
+</nav>
         <div className="sidebar-bottom">
           <div className="upgrade-card">
             <div className="upgrade-icon">✦</div>
             <strong>Stay organized!</strong>
             <p>Keep your career journey on track.</p>
           </div>
-          <div className="profile">
-            <div className="avatar">BK</div>
-            <div><strong>Bhumika Khairnar</strong><small>Student account</small></div>
-            <MoreHorizontal size={20}/>
-          </div>
+           <div className="profile">
+  <div className="avatar">
+  {user?.name
+    ?.trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map(word => word[0].toUpperCase())
+    .join("") || "U"}
+</div>
+  <div>
+    <strong>{user?.name || "User"}</strong>
+    <small>{user?.email || "Student account"}</small>
+  </div>
+  <MoreHorizontal size={20}/>
+</div>
         </div>
       </aside>
 
@@ -225,21 +321,134 @@ async function addJob(e) {
           <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)}><Menu/></button>
           <div className="breadcrumb">Workspace <span>/</span> <strong>Dashboard</strong></div>
           <div className="top-actions">
-            <span className="today-label">Sunday, December 20, 2026</span>
-            <button className="notification"><Bell size={19}/><i/></button>
-            <div className="avatar top-avatar">BK</div>
+            <span className="today-label">
+  {new Date().toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric"
+  })}
+</span>
+            <button
+  className="notification"
+  onClick={() => {
+    setActivePage("Interviews");
+    setFilter("Interview");
+    setShowNotifications(!showNotifications);
+    setShowProfile(false);
+    setMenuOpen(false);
+  }}
+  title="Notifications"
+>
+  <Bell size={19} />
+  {jobs.length > 0 && <i />}
+</button>
+            <button
+  className="avatar top-avatar profile-trigger"
+  onClick={() => {
+    setShowProfile(!showProfile);
+    setShowNotifications(false);
+  }}
+  title="My Profile"
+>
+  {user?.name
+  ?.trim()
+  .split(/\s+/)
+  .slice(0, 2)
+  .map(word => word[0].toUpperCase())
+  .join("") || "U"}
+</button>
           </div>
+
+
+{showNotifications && (
+  <div className="header-dropdown notification-panel">
+    <div className="dropdown-heading">
+      <strong>Notifications</strong>
+
+      <button
+        type="button"
+        onClick={() => setShowNotifications(false)}
+        aria-label="Close notifications"
+      >
+        ×
+      </button>
+    </div>
+
+    <p className="dropdown-subtitle">
+      Your application updates
+    </p>
+
+    {jobs.length === 0 ? (
+      <p className="no-notifications">
+        No application updates yet.
+      </p>
+    ) : (
+      jobs.slice(0, 5).map(job => (
+        <div className="notification-item" key={job.id}>
+          <div className="notification-dot" />
+          <div>
+            <strong>{job.company}</strong>
+            <p>{job.role} – {job.status}</p>
+          </div>
+        </div>
+      ))
+    )}
+  </div>
+)}
+
+{showProfile && (
+ 
+<div className="header-dropdown profile-dropdown">
+  <div className="profile-summary">
+    <div className="avatar">
+      {user?.name?.charAt(0).toUpperCase() || "U"}
+    </div>
+    <div>
+      <strong>{user?.name || "User"}</strong>
+      <small>{user?.email || "Student account"}</small>
+    </div>
+  </div>
+
+  <div className="profile-line">
+    <span>Workspace</span>
+    <strong>JobTrack</strong>
+  </div>
+
+<button
+  className="close-profile"
+  onClick={() => {
+    setShowProfile(false);
+    onLogout();
+  }}
+>
+  Logout
+</button>
+
+</div>
+)}
+
         </header>
 
         <section className="dashboard">
-          <div className="welcome-row">
-            <div>
-              <div className="eyebrow">YOUR CAREER JOURNEY</div>
-              <h1>Good afternoon, Bhumika <span>✦</span></h1>
-              <p>Here's what's happening with your job applications today.</p>
-            </div>
-            <button className="primary-btn" onClick={() => setShowModal(true)}><Plus size={18}/> Add Application</button>
-          </div>
+          
+<div className="welcome-row">
+  <div>
+    <div className="eyebrow">YOUR CAREER JOURNEY</div>
+    <h1>
+    {greeting}, {user?.name?.trim().split(/\s+/)[0] || "User"} <span>✦</span>
+</h1>
+    <p>Here's what's happening with your job applications today.</p>
+
+    <button
+      className="primary-btn"
+      onClick={() => setShowModal(true)}
+    >
+      <Plus size={18} /> Add Application
+    </button>
+  </div>
+</div>
+
 
           <div className="stats-grid">
             {stats.map((stat) => {
@@ -346,4 +555,58 @@ async function addJob(e) {
   );
 }
 
+
+function App() {
+  const [user, setUser] = useState(() => {
+    const savedUser = localStorage.getItem("jobtrack_user");
+    return savedUser ? JSON.parse(savedUser) : null;
+  });
+
+  const navigate = useNavigate();
+
+  const handleLogin = (data) => {
+    localStorage.setItem("jobtrack_token", data.token);
+    localStorage.setItem("jobtrack_user", JSON.stringify(data.user));
+    setUser(data.user);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem("jobtrack_token");
+    localStorage.removeItem("jobtrack_user");
+    setUser(null);
+    navigate("/login");
+  };
+
+  return (
+    <Routes>
+      <Route
+        path="/login"
+        element={
+          user ? <Navigate to="/" /> : <Login onLogin={handleLogin} />
+        }
+      />
+
+      <Route
+        path="/register"
+        element={
+          user ? <Navigate to="/" /> : <Register onLogin={handleLogin} />
+        }
+      />
+
+      <Route
+        path="/"
+        element={
+          user ? (
+            <Dashboard user={user} onLogout={handleLogout} />
+          ) : (
+            <Navigate to="/login" />
+          )
+        }
+      />
+    </Routes>
+  );
+}
+
 export default App;
+
+

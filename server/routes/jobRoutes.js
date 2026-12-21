@@ -9,16 +9,12 @@ const {
     deleteJob
 } = require('../controllers/jobController');
 
-// GET all job applications
-router.get('/', getJobs);
+const protect = require('../middleware/authMiddleware');
 
-// POST new job application
-router.post('/', createJob);
-
-// PUT update job application
-router.put('/:id', updateJob);
-
-// DELETE job application
-router.delete('/:id', deleteJob);
+// Protected Job APIs
+router.get('/', protect, getJobs);
+router.post('/', protect, createJob);
+router.put('/:id', protect, updateJob);
+router.delete('/:id', protect, deleteJob);
 
 module.exports = router;

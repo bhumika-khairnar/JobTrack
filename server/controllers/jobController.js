@@ -1,10 +1,11 @@
 
 const Job = require('../models/Job');
 
-// Get all job applications
+// Get logged-in user's jobs
 const getJobs = async (req, res) => {
     try {
-        const jobs = await Job.find().sort({ createdAt: -1 });
+        const jobs = await Job.find({ user: req.user.id })
+            .sort({ createdAt: -1 });
 
         res.status(200).json({
             success: true,
@@ -19,10 +20,13 @@ const getJobs = async (req, res) => {
     }
 };
 
-// Add new job application
+// Add job for logged-in user
 const createJob = async (req, res) => {
     try {
-        const job = await Job.create(req.body);
+        const job = await Job.create({
+            ...req.body,
+            user: req.user.id
+        });
 
         res.status(201).json({
             success: true,
@@ -37,11 +41,14 @@ const createJob = async (req, res) => {
     }
 };
 
-// Update job application
+// Update only logged-in user's job
 const updateJob = async (req, res) => {
     try {
-        const job = await Job.findByIdAndUpdate(
-            req.params.id,
+        const job = await Job.findOneAndUpdate(
+            {
+                _id: req.params.id,
+                user: req.user.id
+            },
             req.body,
             {
                 new: true,
@@ -69,10 +76,13 @@ const updateJob = async (req, res) => {
     }
 };
 
-// Delete job application
+// Delete only logged-in user's job
 const deleteJob = async (req, res) => {
     try {
-        const job = await Job.findByIdAndDelete(req.params.id);
+        const job = await Job.findOneAndDelete({
+            _id: req.params.id,
+            user: req.user.id
+        });
 
         if (!job) {
             return res.status(404).json({

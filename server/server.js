@@ -10,13 +10,28 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Auth Routes
+const authRoutes = require('./routes/authRoutes');
+
 // Job Routes
 app.use('/api/jobs', jobRoutes);
 
+// Authentication Routes
+app.use('/api/auth', authRoutes);
+
+
 // MongoDB Connection
+console.log('MongoDB URI exists:', !!process.env.MONGO_URI);
+
 mongoose.connect(process.env.MONGO_URI)
-    .then(() => console.log('MongoDB Connected Successfully!'))
-    .catch((error) => console.error('MongoDB Connection Error:', error.message));
+    .then(() => {
+        console.log('MongoDB Connected Successfully!');
+        console.log('MongoDB Ready State:', mongoose.connection.readyState);
+    })
+    .catch((error) => {
+        console.error('MongoDB Connection Error:', error.message);
+    });
+
 
 // Welcome API
 app.get('/', (req, res) => {
