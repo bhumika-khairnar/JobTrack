@@ -208,6 +208,10 @@ The application was tested through frontend workflows and REST API testing.
 | Dashboard Statistics | Passed |
 | User-wise Data Separation | Passed |
 | Data Persistence after Login | Passed |
+| Login rate limiting | Passed |
+| Password complexity validation | Passed |
+| Email format validation | Passed |
+| Generic server error handling(Registration and Login)| Passed |
 
 ## Code0 and AI-Assisted Development
 
