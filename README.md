@@ -219,16 +219,29 @@ Add 3–5 genuine activities performed using Code0. Only include tasks that were
 
 ## Screenshots
 
-Add screenshots of the following sections:
+### 1. Login Page
+![Login Page](client/public/screenshots/login.png)
 
-1. JobTrack Dashboard
-2. User Registration Page
-3. Login Page
-4. Add Application
-5. Application List
-6. Edit Application
-7. Search and Status Filter
-8. User-specific Dashboard
+### 2. User Registration Page
+![Registration Page](client/public/screenshots/register.png)
+
+### 3. JobTrack Dashboard
+![Dashboard](client/public/screenshots/dashboard-full.png)
+
+### 4. Add Job Application
+![Add Application](client/public/screenshots/add-application-form.png)
+
+### 5. Edit Company Name
+![Edit Company Name](client/public/screenshots/edit-company-name.png)
+
+### 6. Edit Job Title
+![Edit Job Title](client/public/screenshots/edit-job-title.png)
+
+### 7. Search and Status Filter
+![Search and Filter](client/public/screenshots/search-filter-full.png)
+
+### 8. User-specific Dashboard
+![User-specific Dashboard](client/public/screenshots/user-specific-dashboard.png)
 
 ## Future Enhancements
 
