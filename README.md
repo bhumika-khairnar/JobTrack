@@ -133,7 +133,7 @@ Job application routes require a valid JWT Bearer token.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/khairnarbhumika34-ship-it/JobTrack.git
+git clone https://github.com/bhumika-khairnar/JobTrack.git
 cd JobTrack
 ```
 
